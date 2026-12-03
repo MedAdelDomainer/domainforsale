@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('news')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<Base title="News, New Arrivals & Domain Offers" description="New domain names, price drops, special offers and domain market news from DomainForSale.biz.">
+  <section class="section">
+    <div class="wrap">
+      <h1>News &amp; offers</h1>
+      <p class="lead">New arrivals, price drops, sold names and domain tips. Also available as an <a href="/news/rss.xml">RSS feed</a>.</p>
+      <div class="grid">
+        {posts.map((p) => (
+          <article class="card">
+            <p class="muted" style="margin:0">{p.data.date.toISOString().slice(0, 10)}</p>
+            <h2 style="font-size:1.2rem;margin:0"><a href={`/news/${p.id}/`}>{p.data.title}</a></h2>
+            <p>{p.data.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

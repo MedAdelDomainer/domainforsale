@@ -1,0 +1,16 @@
+---
+import { domainUrl, priceLabel, collectionMeta, type Domain } from '../lib/domains';
+interface Props { d: Domain; }
+const { d } = Astro.props;
+const label = priceLabel(d);
+---
+<article class="card" data-name={d.name.toLowerCase()} data-tags={d.tags.join(' ')} data-tld={d.name.slice(d.name.indexOf('.'))} data-price={d.priceMode === 'bin' && d.price ? d.price : ''} data-len={d.name.indexOf('.')} data-added={d.added}>
+  {d.status === 'sold' ? <span class="badge">Sold</span> : d.featured && <span class="badge">Featured</span>}
+  <h3><a href={domainUrl(d)}>{d.name}</a></h3>
+  <p>{d.tagline}</p>
+  <div class="tags">{d.tags.slice(0, 3).map((t) => <a class="tag" href={`/collections/${t}/`}>{collectionMeta(t).title.replace(/ domains?$/i, '').replace(/ domain names$/i, '')}</a>)}</div>
+  <div class="foot">
+    <span class={`price ${d.priceMode === 'bin' && d.price ? '' : 'offer'}`}>{d.status === 'sold' ? 'Sold' : label}</span>
+    <a class="btn btn-primary" style="padding:8px 14px;font-size:.9rem" href={domainUrl(d)}>View</a>
+  </div>
+</article>

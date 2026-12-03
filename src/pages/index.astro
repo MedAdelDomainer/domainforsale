@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import DomainCard from '../components/DomainCard.astro';
+import site from '../data/site.json';
+import { availableDomains, usedCollections } from '../lib/domains';
+import { getCollection } from 'astro:content';
+
+const featured = availableDomains.filter((d) => d.featured);
+const latest = [...availableDomains].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 6);
+const cols = usedCollections();
+const news = (await getCollection('news')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', potentialAction: { '@type': 'SearchAction', target: site.url + '/domains/?q={search_term_string}', 'query-input': 'required name=search_term_string' } },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url + '/', email: site.email, founder: { '@type': 'Person', name: site.owner, jobTitle: site.ownerTitle, url: site.ownerSite } },
+];
+---
+<Base title={`Brandable & Premium Domain Names for Sale | ${site.name}`} description={site.description} jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Brandable and premium domain names, ready for your next brand</h1>
+      <p class="lead">A hand-picked collection of {availableDomains.length} domain names curated by {site.owner}, independent domain investor and broker. Buy instantly through trusted marketplaces, make an offer, or ask us to find the right name for your project.</p>
+      <form class="hero-search" action="/domains/" method="get" role="search">
+        <input type="search" name="q" placeholder="Search a name or keyword (e.g. almond, AI, travel)" aria-label="Search domains" />
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <div class="trust">
+        <span><b>Secure transfer</b> via Afternic, Sedo or Escrow.com</span>
+        <span><b>Fast delivery</b> — most transfers in 24–72h</span>
+        <span><b>Direct contact</b> with the owner</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Featured domains</h2>
+      <p class="muted">Our current highlights — from premium keyword names to short brandables.</p>
+      <div class="grid">{featured.map((d) => <DomainCard d={d} />)}</div>
+      <p style="margin-top:22px"><a class="btn btn-primary" href="/domains/">Browse all {availableDomains.length} domains</a></p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>Browse by collection</h2>
+      <div class="grid">
+        {cols.map((c) => {
+          const n = availableDomains.filter((d) => d.tags.includes(c.slug)).length;
+          return <a class="card" style="text-decoration:none" href={`/collections/${c.slug}/`}><h3 style="color:var(--ink)">{c.title}</h3><p>{n} name{n > 1 ? 's' : ''}</p></a>;
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>How buying a domain works</h2>
+      <div class="steps">
+        <div class="step"><h3>Choose your name</h3><p>Pick a domain with a fixed price, or send an offer on any name.</p></div>
+        <div class="step"><h3>Pay securely</h3><p>Checkout through Afternic or Sedo, or use Escrow.com for direct deals. Your money is protected until you receive the domain.</p></div>
+        <div class="step"><h3>Receive the domain</h3><p>The domain is transferred to your registrar account, usually within 24 to 72 hours.</p></div>
+      </div>
+      <p style="margin-top:18px"><a href="/how-to-buy/">Read the full buying guide →</a></p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap layout" style="grid-template-columns:1fr 1fr">
+      <div>
+        <h2>Can't find the right name?</h2>
+        <p class="lead">Tell us about your project and budget. As a domain broker, we search our portfolio and the wider aftermarket and send you a shortlist of names that fit.</p>
+        <a class="btn btn-primary" href="/find-a-domain/">Ask us to find your domain</a>
+      </div>
+      <div>
+        <h2>Recently added</h2>
+        <ul class="check">{latest.map((d) => <li><a href={`/domains/${d.name.toLowerCase().replace(/\./g, '-')}/`}>{d.name}</a> — <span class="muted">{d.tagline}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  {news.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>News &amp; offers</h2>
+        <div class="grid">
+          {news.map((p) => <article class="card"><h3><a href={`/news/${p.id}/`}>{p.data.title}</a></h3><p>{p.data.description}</p><p class="muted">{p.data.date.toISOString().slice(0, 10)}</p></article>)}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

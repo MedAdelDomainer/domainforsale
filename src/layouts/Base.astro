@@ -1,0 +1,106 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: string;
+  jsonLd?: object | object[];
+  noindex?: boolean;
+  lang?: string;
+}
+const { title, description, ogType = 'website', jsonLd, noindex = false, lang = 'en' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const ogImage = new URL('/og-default.png', site.url).href;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/domains/', label: 'Domains' },
+  { href: '/collections/', label: 'Collections' },
+  { href: '/find-a-domain/', label: 'Find a domain' },
+  { href: '/how-to-buy/', label: 'How to buy' },
+  { href: '/news/', label: 'News' },
+  { href: '/about/', label: 'About' },
+];
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  <meta name="author" content={site.owner} />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="theme-color" content="#0f1b2d" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="alternate" type="application/rss+xml" title={`${site.name} news`} href="/news/rss.xml" />
+  {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/">DomainForSale<span>.biz</span></a>
+      <nav class="nav" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <a class="cta" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <h3>{site.name}</h3>
+          <p>Curated domain names by {site.owner}, {site.ownerTitle.toLowerCase()}. Buy now, make an offer, or let us find the right name for your project.</p>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+        <div>
+          <h3>Browse</h3>
+          <ul>
+            <li><a href="/domains/">All domains</a></li>
+            <li><a href="/collections/">Collections</a></li>
+            <li><a href="/collections/brandable/">Brandable names</a></li>
+            <li><a href="/collections/nuts-agri/">Nuts &amp; agri-food</a></li>
+            <li><a href="/collections/country-code/">Country-code domains</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul>
+            <li><a href="/find-a-domain/">Domain brokerage</a></li>
+            <li><a href="/how-to-buy/">How to buy</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/news/">News &amp; offers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>About</h3>
+          <ul>
+            <li><a href="/about/">About {site.owner}</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copy">© {new Date().getFullYear()} {site.name}. Domain names listed are offered for sale by their registrant. Prices in USD.</p>
+    </div>
+  </footer>
+</body>
+</html>

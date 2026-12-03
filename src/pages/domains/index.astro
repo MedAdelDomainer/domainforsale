@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import DomainCard from '../../components/DomainCard.astro';
+import site from '../../data/site.json';
+import { availableDomains, usedCollections, soldDomains, domainUrl } from '../../lib/domains';
+
+const cols = usedCollections();
+const tlds = [...new Set(availableDomains.map((d) => d.name.slice(d.name.indexOf('.')).toLowerCase()))].sort();
+const sorted = [...availableDomains].sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || a.name.localeCompare(b.name));
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Domain names for sale',
+  itemListElement: sorted.map((d, i) => ({ '@type': 'ListItem', position: i + 1, url: site.url + domainUrl(d), name: d.name })),
+};
+---
+<Base title="All Domain Names for Sale" description={`Browse all ${availableDomains.length} domain names for sale at ${site.name}: brandable .com names, keyword domains and premium country-code domains. Filter by collection, extension and price.`} jsonLd={jsonLd}>
+  <section class="section">
+    <div class="wrap">
+      <h1>Domain names for sale</h1>
+      <p class="lead">{availableDomains.length} curated names. Filter by collection, extension or price, and open any domain for details, pricing and buying options.</p>
+      <div class="filters" id="filters">
+        <input type="search" id="q" placeholder="Search names or keywords…" aria-label="Search" />
+        <select id="tag" aria-label="Collection"><option value="">All collections</option>{cols.map((c) => <option value={c.slug}>{c.title}</option>)}</select>
+        <select id="tld" aria-label="Extension"><option value="">All extensions</option>{tlds.map((t) => <option value={t}>{t}</option>)}</select>
+        <select id="sort" aria-label="Sort">
+          <option value="featured">Featured first</option>
+          <option value="az">A → Z</option>
+          <option value="short">Shortest first</option>
+          <option value="new">Newest</option>
+          <option value="price">Price (fixed prices first)</option>
+        </select>
+      </div>
+      <p class="count" id="count"></p>
+      <div class="grid" id="list">{sorted.map((d) => <DomainCard d={d} />)}</div>
+      {soldDomains.length > 0 && (
+        <>
+          <h2 style="margin-top:48px">Recently sold</h2>
+          <div class="grid">{soldDomains.map((d) => <DomainCard d={d} />)}</div>
+        </>
+      )}
+    </div>
+  </section>
+  <script>
+    const list = document.getElementById('list')!;
+    const cards = Array.from(list.querySelectorAll<HTMLElement>('.card'));
+    const original = [...cards];
+    const q = document.getElementById('q') as HTMLInputElement;
+    const tag = document.getElementById('tag') as HTMLSelectElement;
+    const tld = document.getElementById('tld') as HTMLSelectElement;
+    const sort = document.getElementById('sort') as HTMLSelectElement;
+    const count = document.getElementById('count')!;
+    const params = new URLSearchParams(location.search);
+    if (params.get('q')) q.value = params.get('q')!;
+    if (params.get('tag')) tag.value = params.get('tag')!;
+    function apply() {
+      const term = q.value.trim().toLowerCase();
+      let n = 0;
+      const ordered = [...original];
+      if (sort.value === 'az') ordered.sort((a, b) => a.dataset.name!.localeCompare(b.dataset.name!));
+      if (sort.value === 'short') ordered.sort((a, b) => Number(a.dataset.len) - Number(b.dataset.len));
+      if (sort.value === 'new') ordered.sort((a, b) => b.dataset.added!.localeCompare(a.dataset.added!));
+      if (sort.value === 'price') ordered.sort((a, b) => (Number(a.dataset.price) || 1e12) - (Number(b.dataset.price) || 1e12));
+      ordered.forEach((c) => {
+        const text = (c.dataset.name + ' ' + c.dataset.tags + ' ' + c.textContent).toLowerCase();
+        const ok = (!term || text.includes(term)) && (!tag.value || c.dataset.tags!.split(' ').includes(tag.value)) && (!tld.value || c.dataset.tld!.toLowerCase() === tld.value);
+        c.hidden = !ok;
+        if (ok) n++;
+        list.appendChild(c);
+      });
+      count.textContent = `${n} domain${n === 1 ? '' : 's'} shown`;
+    }
+    [q, tag, tld, sort].forEach((el) => el.addEventListener('input', apply));
+    apply();
+  </script>
+</Base>

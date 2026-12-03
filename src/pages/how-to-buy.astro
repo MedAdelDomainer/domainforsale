@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+const steps = [
+  { name: 'Choose your domain', text: 'Open the domain page. Names with a fixed price can be bought instantly; for the others, make an offer.' },
+  { name: 'Pay through a secure channel', text: 'Use the marketplace checkout (Afternic, Sedo and others), or Escrow.com for direct deals. Funds are held until the domain is delivered.' },
+  { name: 'Receive the domain', text: 'The domain is moved to your registrar account or a new account created for you, usually within 24 to 72 hours.' },
+  { name: 'Start using it', text: 'Point the domain to your website and email. It is yours, with full ownership.' },
+];
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'HowTo', name: 'How to buy a domain name from DomainForSale.biz',
+  step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text })),
+};
+---
+<Base title="How to Buy a Domain Name Safely" description="How to buy a domain from DomainForSale.biz: buy now on Afternic or Sedo, make an offer, or buy directly with Escrow.com. Secure payment and transfer in 24–72 hours." jsonLd={jsonLd}>
+  <section class="section">
+    <div class="wrap prose">
+      <h1>How to buy a domain name safely</h1>
+      <p class="lead">Every purchase is protected: you never pay a stranger directly without a guarantee. Here are the ways to buy.</p>
+      <div class="steps" style="margin:28px 0">{steps.map((s) => <div class="step"><h3>{s.name}</h3><p>{s.text}</p></div>)}</div>
+
+      <h2>Option 1 — Buy now or make an offer on a marketplace</h2>
+      <p>Most of our names are listed on major marketplaces such as Afternic (GoDaddy's domain marketplace) and Sedo. On each domain page, the main button takes you to the official listing:</p>
+      <ul class="check">
+        <li><b>Buy now</b>: pay the listed price, and the transfer starts automatically.</li>
+        <li><b>Make an offer</b>: submit your price. Offers that meet the owner's conditions can be accepted automatically.</li>
+        <li>Payment, ownership transfer and buyer protection are handled by the marketplace.</li>
+      </ul>
+
+      <h2>Option 2 — Buy directly from the owner</h2>
+      <p>You can also send an offer through the form on any domain page, or by email. Once we agree on a price, we close the deal in the way that suits the amount:</p>
+      <ul class="check">
+        <li><b>Escrow.com</b> — recommended for larger transactions. The escrow service holds your payment until you confirm you received the domain. Fees can be shared.</li>
+        <li><b>Private marketplace link</b> — for smaller amounts, we create a private checkout link at the agreed price on a trusted marketplace.</li>
+      </ul>
+
+      <h2>After the purchase</h2>
+      <p>You will receive clear instructions to receive the domain at your registrar (GoDaddy, Namecheap, Dynadot, Cloudflare and others). If you do not have a registrar account yet, we will guide you.</p>
+      <p><a class="btn btn-primary" href="/domains/">Browse domains</a> <a class="btn btn-ghost" href="/contact/">Ask a question</a></p>
+    </div>
+  </section>
+</Base>

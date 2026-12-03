@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { availableDomains, usedCollections, bundles } from '../../lib/domains';
+const cols = usedCollections();
+---
+<Base title="Domain Collections" description="Browse our domain names by collection: brandables, AI & tech, nuts & agri-food, travel, Gulf & Arabic markets, country-code domains and more.">
+  <section class="section">
+    <div class="wrap">
+      <h1>Domain collections</h1>
+      <p class="lead">Every name belongs to one or more collections, so you can explore by industry, market or extension.</p>
+      <div class="grid">
+        {cols.map((c) => {
+          const items = availableDomains.filter((d) => d.tags.includes(c.slug));
+          return (
+            <a class="card" style="text-decoration:none;color:inherit" href={`/collections/${c.slug}/`}>
+              <h2 style="font-size:1.25rem;margin:0">{c.title}</h2>
+              <p>{c.intro}</p>
+              <p class="muted">{items.length} name{items.length > 1 ? 's' : ''} · {items.slice(0, 3).map((d) => d.name).join(', ')}{items.length > 3 ? '…' : ''}</p>
+            </a>
+          );
+        })}
+      </div>
+      {bundles.length > 0 && (
+        <>
+          <h2 style="margin-top:40px">Domain bundles</h2>
+          <div class="grid">{bundles.map((b) => <a class="card" href={`/bundles/${b.slug}/`}><h3>{b.name}</h3><p>{b.tagline}</p></a>)}</div>
+        </>
+      )}
+    </div>
+  </section>
+</Base>

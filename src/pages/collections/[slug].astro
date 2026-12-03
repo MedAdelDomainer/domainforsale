@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import DomainCard from '../../components/DomainCard.astro';
+import site from '../../data/site.json';
+import { availableDomains, usedCollections, domainUrl, type Collection } from '../../lib/domains';
+
+export function getStaticPaths() {
+  return usedCollections().map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: Collection };
+const items = availableDomains.filter((d) => d.tags.includes(c.slug)).sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || a.name.localeCompare(b.name));
+const others = usedCollections().filter((x) => x.slug !== c.slug);
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: c.h1, description: c.description, url: `${site.url}/collections/${c.slug}/` },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: items.map((d, i) => ({ '@type': 'ListItem', position: i + 1, url: site.url + domainUrl(d), name: d.name })) },
+];
+---
+<Base title={`${c.title} for sale`} description={c.description} jsonLd={jsonLd}>
+  <section class="section">
+    <div class="wrap">
+      <p class="crumbs" style="color:var(--muted)"><a href="/">Home</a> › <a href="/collections/">Collections</a></p>
+      <h1>{c.h1}</h1>
+      {c.intro && <p class="lead">{c.intro}</p>}
+      <p class="count">{items.length} domain{items.length > 1 ? 's' : ''} in this collection</p>
+      <div class="grid">{items.map((d) => <DomainCard d={d} />)}</div>
+      <div class="card" style="margin-top:32px">
+        <h2 style="margin:0">Looking for a specific {c.title.toLowerCase().replace(/ domains$/, '')} name?</h2>
+        <p>Tell us what you need and your budget — we'll send a shortlist from our portfolio and the wider aftermarket.</p>
+        <p><a class="btn btn-primary" href="/find-a-domain/">Find my domain</a></p>
+      </div>
+      <h2 style="margin-top:40px">Other collections</h2>
+      <div class="tags">{others.map((o) => <a class="tag" href={`/collections/${o.slug}/`}>{o.title}</a>)}</div>
+    </div>
+  </section>
+</Base>

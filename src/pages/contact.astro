@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Web3Form from '../components/Web3Form.astro';
+import site from '../data/site.json';
+---
+<Base title="Contact" description={`Contact ${site.name} about a domain name, an offer, our broker service or a partnership. Email ${site.email}.`}>
+  <section class="section">
+    <div class="wrap layout">
+      <div class="prose">
+        <h1>Contact us</h1>
+        <p class="lead">Questions about a domain, an offer, a bundle or a partnership? Send a message and you will get a personal reply, usually within 24–48 hours.</p>
+        <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>Looking for a name we don't list? Use our <a href="/find-a-domain/">domain finder service</a>.</p>
+        <p>Want to make an offer on a specific domain? The fastest way is the offer form on that <a href="/domains/">domain's page</a>.</p>
+      </div>
+      <div class="buybox"><Web3Form kind="contact" /></div>
+    </div>
+  </section>
+</Base>

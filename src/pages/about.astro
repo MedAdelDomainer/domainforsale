@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'AboutPage', url: site.url + '/about/',
+  mainEntity: { '@type': 'Person', name: site.owner, jobTitle: site.ownerTitle, url: site.ownerSite, email: site.email, knowsAbout: ['Domain names', 'Domain brokerage', 'Brand naming', 'Nut and dried fruit trade'] },
+};
+---
+<Base title={`About ${site.owner} — Domain Investor & Broker`} description={`${site.name} is run by ${site.owner}, an independent domain investor and broker who curates brandable, keyword and country-code domain names.`} jsonLd={jsonLd}>
+  <section class="section">
+    <div class="wrap prose">
+      <h1>About {site.owner}</h1>
+      <p class="lead">{site.name} is the storefront of {site.owner}, an independent domain investor and broker.</p>
+      <p>I select domain names that can become strong brands or that match how people actually search: short brandables, exact-match keywords and premium country-code domains. Every name on this site is part of my own portfolio, and I answer every inquiry personally.</p>
+      <h2>What I do</h2>
+      <ul class="check">
+        <li><b>Sell domains</b> from my portfolio, through trusted marketplaces or directly.</li>
+        <li><b>Find domains</b> for entrepreneurs and companies through my <a href="/find-a-domain/">broker service</a>.</li>
+        <li><b>Advise</b> on naming, extensions and domain value.</li>
+      </ul>
+      <h2>Specialties</h2>
+      <p>Alongside general brandables and tech names, I have hands-on experience in the international nut and dried fruit trade, which is why you will find a dedicated <a href="/collections/nuts-agri/">nuts and agri-food collection</a>. I also work with names for the Gulf and Arabic-speaking markets and for French-speaking countries, and I deal with buyers in English, French and Arabic.</p>
+      <h2>Get in touch</h2>
+      <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> or use the <a href="/contact/">contact form</a>. Personal site: <a href={site.ownerSite} rel="me">{site.ownerSite.replace('https://', '')}</a>.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+const faqs = [
+  ['Are the prices negotiable?', 'Fixed "Buy now" prices are designed for instant purchase. For names marked "Make an offer", every serious offer is reviewed.'],
+  ['Is it safe to buy a domain here?', 'Yes. Purchases go through established marketplaces (Afternic, Sedo) or Escrow.com, which hold your payment until the domain is in your account.'],
+  ['How long does a domain transfer take?', 'Usually 24 to 72 hours after payment. Some country-code extensions can take a little longer depending on the registry.'],
+  ['Which payment methods are accepted?', 'Marketplaces and Escrow.com accept cards, bank transfers and other methods depending on your country.'],
+  ['Can I pay in installments?', 'For many names, a payment plan or lease-to-own can be arranged. Ask us before buying.'],
+  ['Do I need a website to buy a domain?', 'No. You become the owner of the domain and can use it whenever you are ready.'],
+  ['Can you find a domain that is not listed here?', 'Yes. Our broker service searches our portfolio and the wider aftermarket for you. Use the "Find a domain" page.'],
+  ['Who sells these domains?', 'The domains are owned and sold by Med Adel, an independent domain investor and broker.'],
+];
+const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base title="FAQ — Buying a Domain Name" description="Answers about buying a domain at DomainForSale.biz: prices and offers, secure payment, transfer time, installments and our domain broker service." jsonLd={jsonLd}>
+  <section class="section">
+    <div class="wrap prose">
+      <h1>Frequently asked questions</h1>
+      {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      <p style="margin-top:24px">Still have a question? <a href="/contact/">Contact us</a>.</p>
+    </div>
+  </section>
+</Base>

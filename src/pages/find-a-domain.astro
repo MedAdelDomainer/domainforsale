@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Web3Form from '../components/Web3Form.astro';
+import site from '../data/site.json';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Service', name: 'Domain name brokerage and acquisition',
+  serviceType: 'Domain brokerage', provider: { '@type': 'Person', name: site.owner, jobTitle: site.ownerTitle },
+  areaServed: 'Worldwide', url: site.url + '/find-a-domain/',
+  description: 'We search our portfolio and the domain aftermarket to find the right domain name for your business, within your budget.',
+};
+---
+<Base title="Find Your Domain — Domain Broker Service" description="Looking for the perfect domain name? Tell us about your project and budget: our domain broker searches our portfolio and the aftermarket and sends you a shortlist." jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Let a domain broker find your perfect name</h1>
+      <p class="lead">Searching for a domain on your own takes time, and the best names are rarely where you look first. Describe your project, and {site.owner} will send you a personal shortlist of available names that fit your brand and your budget.</p>
+      <div class="btn-row" style="margin-top:20px"><a class="btn btn-primary" href="#request">Send my request</a><a class="btn btn-ghost" href="/domains/">Browse our domains</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>How our domain sourcing works</h2>
+      <div class="steps">
+        <div class="step"><h3>You describe your need</h3><p>Your project, your market, the style of name you like and, if you wish, your budget.</p></div>
+        <div class="step"><h3>We search</h3><p>Our own portfolio first, then the major aftermarket platforms and premium name inventories.</p></div>
+        <div class="step"><h3>You get a shortlist</h3><p>A selection of names with prices and buying links. No obligation, no upfront fee.</p></div>
+        <div class="step"><h3>Secure purchase</h3><p>You buy through a trusted marketplace or escrow, and the domain is transferred to you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap layout">
+      <div>
+        <h2>What we can help with</h2>
+        <ul class="check">
+          <li>Brandable .com names for startups, products and rebrands</li>
+          <li>Exact-match keyword domains for your industry</li>
+          <li>Country-code domains (.ae, .ch, .tw, .co and more) for local markets</li>
+          <li>Arabic-rooted and French-language names for MENA and francophone markets</li>
+          <li>Matching your company name with an available .com</li>
+          <li>Approaching the owner of a name that is already registered</li>
+        </ul>
+        <h2>Why work with a broker?</h2>
+        <p>A broker knows where good names are listed, what they are really worth and how to negotiate. You save time, avoid overpaying, and get names you would not have found by searching registrars.</p>
+        <p>Sharing a budget is optional — it simply helps us focus on names you can actually buy.</p>
+      </div>
+      <div class="buybox" id="request">
+        <h2 style="font-size:1.4rem">Tell us what you're looking for</h2>
+        <Web3Form kind="broker" />
+      </div>
+    </div>
+  </section>
+</Base>

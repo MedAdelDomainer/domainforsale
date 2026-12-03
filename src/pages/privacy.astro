@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Privacy Policy" description={`Privacy policy of ${site.name}: what data we collect through our forms and how we use it.`}>
+  <section class="section">
+    <div class="wrap prose">
+      <h1>Privacy policy</h1>
+      <p>This site does not use advertising cookies or tracking profiles.</p>
+      <h2>Forms</h2>
+      <p>When you send a message, an offer or a broker request, the information you enter (name, email, message and optional details such as budget) is transmitted by the form service Web3Forms to our mailbox. It is used only to answer your request and is never sold or shared for marketing.</p>
+      <h2>Marketplaces</h2>
+      <p>When you click a link to a marketplace (for example Afternic or Sedo) or to Escrow.com, their own privacy policies apply.</p>
+      <h2>Your rights</h2>
+      <p>You can ask us to access or delete your messages at any time by writing to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>

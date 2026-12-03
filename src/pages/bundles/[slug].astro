@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import DomainCard from '../../components/DomainCard.astro';
+import Web3Form from '../../components/Web3Form.astro';
+import { bundles, findDomain, priceLabel, type Bundle } from '../../lib/domains';
+
+export function getStaticPaths() {
+  return bundles.map((b) => ({ params: { slug: b.slug }, props: { b } }));
+}
+const { b } = Astro.props as { b: Bundle };
+const items = b.domains.map(findDomain).filter(Boolean) as any[];
+---
+<Base title={`${b.name} — domain bundle for sale`} description={`${b.tagline} ${items.length} domains: ${b.domains.join(', ')}.`.slice(0, 160)}>
+  <section class="domain-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Home</a> › <a href="/collections/">Collections</a> › Bundles</p>
+      <h1>{b.name}</h1>
+      <p class="lead">{b.tagline}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap layout">
+      <div>
+        {b.description.map((p) => <p>{p}</p>)}
+        <h2>Domains included ({items.length})</h2>
+        <div class="grid">{items.map((d) => <DomainCard d={d} />)}</div>
+      </div>
+      <aside class="buybox">
+        <p class="muted" style="margin:0">Bundle price</p>
+        <p class="big">{priceLabel(b)}</p>
+        <h3 style="margin-top:18px">Make an offer on the bundle</h3>
+        <Web3Form kind="offer" domain={`Bundle: ${b.name}`} />
+      </aside>
+    </div>
+  </section>
+</Base>

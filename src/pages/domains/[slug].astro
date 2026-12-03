@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import DomainCard from '../../components/DomainCard.astro';
+import Web3Form from '../../components/Web3Form.astro';
+import site from '../../data/site.json';
+import { allDomains, slugify, tld, letters, priceLabel, marketLinks, relatedDomains, collectionMeta, bundles, domainUrl, type Domain } from '../../lib/domains';
+
+export function getStaticPaths() {
+  return allDomains.map((d) => ({ params: { slug: slugify(d.name) }, props: { d } }));
+}
+const { d } = Astro.props as { d: Domain };
+const url = site.url + domainUrl(d);
+const isBin = d.priceMode === 'bin' && !!d.price;
+const sold = d.status === 'sold';
+const markets = marketLinks(d);
+const related = relatedDomains(d);
+const inBundles = bundles.filter((b) => b.domains.some((n) => n.toLowerCase() === d.name.toLowerCase()));
+const mainCol = collectionMeta(d.tags[0]);
+
+const title = sold ? `${d.name} — Sold` : `${d.name} is for sale${isBin ? ` — ${priceLabel(d)}` : ''}`;
+const description = `${d.name} is ${sold ? 'sold' : 'for sale'}. ${d.tagline} ${isBin ? `Buy now for ${priceLabel(d)}` : 'Make an offer'} with secure transfer.`.slice(0, 160);
+
+const product: any = {
+  '@context': 'https://schema.org', '@type': 'Product', name: d.name, description: d.description.join(' '),
+  category: 'Domain name', url, brand: { '@type': 'Brand', name: site.name },
+};
+if (isBin && !sold) product.offers = { '@type': 'Offer', price: d.price, priceCurrency: site.currency, availability: 'https://schema.org/InStock', url, seller: { '@type': 'Person', name: site.owner } };
+const crumbs = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Domains', item: site.url + '/domains/' },
+    { '@type': 'ListItem', position: 3, name: d.name, item: url },
+  ],
+};
+---
+<Base title={title} description={description} ogType="product" jsonLd={[product, crumbs]} lang={d.lang || 'en'}>
+  <section class="domain-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Home</a> › <a href="/domains/">Domains</a> › <a href={`/collections/${mainCol.slug}/`}>{mainCol.title}</a></p>
+      <h1>{d.name}</h1>
+      <p class="lead">{sold ? 'This domain has been sold.' : `This domain name is for sale. ${d.tagline}`}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap layout">
+      <div>
+        <div class="facts">
+          <div class="fact"><small>Extension</small><b>{tld(d.name)}</b></div>
+          <div class="fact"><small>Length</small><b>{letters(d.name)} characters</b></div>
+          <div class="fact"><small>Price</small><b>{sold ? 'Sold' : priceLabel(d)}</b></div>
+          <div class="fact"><small>Transfer</small><b>24–72 hours</b></div>
+        </div>
+
+        <h2>About {d.name}</h2>
+        {d.description.map((p) => <p>{p}</p>)}
+        {d.meaning && (<><h3>Meaning of the name</h3><p>{d.meaning}</p></>)}
+
+        {d.useCases && d.useCases.length > 0 && (
+          <>
+            <h2>Ideal uses for {d.name}</h2>
+            <ul class="check">{d.useCases.map((u) => <li>{u}</li>)}</ul>
+          </>
+        )}
+
+        <h2>Why own {d.name}?</h2>
+        <ul class="check">
+          <li>A memorable name builds trust and is easier to recommend.</li>
+          <li>Owning the exact domain protects your brand and your email address.</li>
+          <li>A clean, ready-to-use domain — no waiting, no bidding war.</li>
+        </ul>
+
+        <div class="tags" style="margin:18px 0">{d.tags.map((t) => <a class="tag" href={`/collections/${t}/`}>{collectionMeta(t).title}</a>)}</div>
+
+        {inBundles.length > 0 && (
+          <p>Also available as part of: {inBundles.map((b) => <a href={`/bundles/${b.slug}/`}>{b.name}</a>)}</p>
+        )}
+
+        <h2>Frequently asked questions</h2>
+        <details><summary>How do I buy {d.name}?</summary><p>{isBin ? `Click "Buy now" to purchase ${d.name} instantly on ${markets[0]?.label || 'our marketplace partner'} for ${priceLabel(d)}.` : `Click "Make an offer" to submit your price on ${markets[0]?.label || 'our marketplace partner'}, or send us a direct offer with the form.`} Payment is protected until the domain is in your account.</p></details>
+        <details><summary>How long does the transfer take?</summary><p>Most transfers complete within 24 to 72 hours after payment. You will receive step-by-step instructions to move the domain to your own registrar account.</p></details>
+        <details><summary>Can I pay in installments?</summary><p>For many names, yes — lease-to-own and payment plans can be arranged on request. Ask us using the form.</p></details>
+      </div>
+
+      <aside class="buybox" id="buy">
+        {sold ? (
+          <p class="big">Sold</p>
+          <p>Looking for something similar? <a href="/find-a-domain/">Ask us to find your domain</a>.</p>
+        ) : (
+          <>
+            <p class="muted" style="margin:0">{isBin ? 'Buy it now' : 'Price on request'}</p>
+            <p class="big">{priceLabel(d)}</p>
+            <div class="btn-row" style="margin:14px 0">
+              {markets.map((m, i) => <a class={`btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}`} href={m.url} rel="nofollow noopener" target="_blank">{i === 0 ? (isBin ? `Buy now on ${m.label}` : `Make an offer on ${m.label}`) : m.label}</a>)}
+            </div>
+            <p class="form-note">Secure checkout and transfer handled by the marketplace. Prefer to deal directly? Send us your offer below.</p>
+            <h3 style="margin-top:18px">Direct offer</h3>
+            <Web3Form kind="offer" domain={d.name} />
+          </>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section alt">
+      <div class="wrap">
+        <h2>Similar domains</h2>
+        <div class="grid">{related.map((r) => <DomainCard d={r} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>

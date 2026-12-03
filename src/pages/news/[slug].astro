@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import DomainCard from '../../components/DomainCard.astro';
+import site from '../../data/site.json';
+import { getCollection, render } from 'astro:content';
+import { findDomain } from '../../lib/domains';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('news');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const linked = (p.data.domains || []).map(findDomain).filter((d: any) => d && d.status === 'available');
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.data.title, description: p.data.description,
+  datePublished: p.data.date.toISOString(), author: { '@type': 'Person', name: site.owner }, publisher: { '@type': 'Organization', name: site.name },
+  mainEntityOfPage: `${site.url}/news/${p.id}/`,
+};
+---
+<Base title={p.data.title} description={p.data.description} ogType="article" jsonLd={jsonLd}>
+  <section class="section">
+    <div class="wrap prose">
+      <p class="muted"><a href="/news/">News</a> · {p.data.date.toISOString().slice(0, 10)}</p>
+      <h1>{p.data.title}</h1>
+      <Content />
+    </div>
+    {linked.length > 0 && (
+      <div class="wrap" style="margin-top:32px">
+        <h2>Domains in this post</h2>
+        <div class="grid">{linked.map((d: any) => <DomainCard d={d} />)}</div>
+      </div>
+    )}
+  </section>
+</Base>

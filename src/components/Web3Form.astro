@@ -1,0 +1,99 @@
+---
+/**
+ * Generic Web3Forms form. kind = contact | offer | broker.
+ * Messages go to the email linked to the access key (MedAdelDomainer@gmail.com),
+ * with the visitor's email as reply-to and a subject starting with [DFS].
+ */
+import site from '../data/site.json';
+interface Props { kind: 'contact' | 'offer' | 'broker'; domain?: string; }
+const { kind, domain } = Astro.props;
+const subject = kind === 'offer' ? `[DFS] Offer – ${domain}` : kind === 'broker' ? '[DFS] Broker request' : '[DFS] Contact';
+const id = `f-${kind}`;
+---
+<form class="form" id={id} action="https://api.web3forms.com/submit" method="POST" data-w3f>
+  <input type="hidden" name="access_key" value={site.web3formsKey} />
+  <input type="hidden" name="subject" value={subject} />
+  <input type="hidden" name="from_name" value="DomainForSale.biz" />
+  <input type="hidden" name="form_type" value={kind} />
+  {domain && <input type="hidden" name="domain" value={domain} />}
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+
+  <div class="form-row">
+    <label>Your name *<input name="name" required autocomplete="name" /></label>
+    <label>Email *<input name="email" type="email" required autocomplete="email" /></label>
+  </div>
+
+  {kind === 'offer' && (
+    <div class="form-row">
+      <label>Your offer (USD) *<input name="offer_usd" type="number" min="1" step="1" required inputmode="numeric" /></label>
+      <label>Company (optional)<input name="company" autocomplete="organization" /></label>
+    </div>
+  )}
+
+  {kind === 'broker' && (
+    <>
+      <label>Your project or business *<input name="project" required placeholder="e.g. organic skincare brand, fintech app, travel agency…" /></label>
+      <div class="form-row">
+        <label>Keywords or name ideas<input name="keywords" placeholder="words, style, names you like" /></label>
+        <label>Preferred extensions<input name="extensions" placeholder=".com, .ae, .io, any…" /></label>
+      </div>
+      <div class="form-row">
+        <label>Budget (optional)
+          <select name="budget">
+            <option value="">Prefer not to say</option>
+            <option>Under $500</option>
+            <option>$500 – $2,000</option>
+            <option>$2,000 – $5,000</option>
+            <option>$5,000 – $20,000</option>
+            <option>$20,000+</option>
+          </select>
+        </label>
+        <label>Timeline
+          <select name="timeline">
+            <option>As soon as possible</option>
+            <option>Within a month</option>
+            <option>Within 3 months</option>
+            <option>Just exploring</option>
+          </select>
+        </label>
+      </div>
+    </>
+  )}
+
+  {kind === 'contact' && <label>Subject<input name="topic" placeholder="Domain inquiry, partnership, other…" /></label>}
+
+  <label>{kind === 'broker' ? 'Tell us more about what you need' : 'Message'}{kind === 'contact' ? ' *' : ''}
+    <textarea name="message" required={kind === 'contact'}></textarea>
+  </label>
+
+  <button class="btn btn-primary" type="submit">{kind === 'offer' ? 'Send my offer' : kind === 'broker' ? 'Send my request' : 'Send message'}</button>
+  <p class="form-note">We reply personally, usually within 24–48 hours. Your details are used only to answer your request.</p>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-w3f]').forEach((form) => {
+    if (form.dataset.bound) return;
+    form.dataset.bound = '1';
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector('.form-status') as HTMLElement;
+      const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+      btn.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const json = await res.json();
+        if (json.success) {
+          form.reset();
+          status.textContent = 'Thank you — your message has been sent. We will get back to you shortly.';
+        } else {
+          status.textContent = 'Sorry, something went wrong. Please email us directly at info@domainforsale.biz.';
+        }
+      } catch {
+        status.textContent = 'Network error. Please email us directly at info@domainforsale.biz.';
+      }
+      btn.disabled = false;
+    });
+  });
+</script>
