@@ -73,6 +73,7 @@ export function marketLinks(d: Domain): { key: string; label: string; url: strin
     afternic: `https://www.afternic.com/domain/${n}`,
     sedo: `https://sedo.com/search/details/?domain=${n}`,
     godaddy: `https://www.godaddy.com/domainsearch/find?domainToCheck=${n}`,
+    ...(tld(d.name).toLowerCase() === '.com' ? { atom: `https://www.atom.com/name/${sld(d.name)}` } : {}),
   };
   const out: { key: string; label: string; url: string }[] = [];
   for (const [key, val] of Object.entries(links)) {
