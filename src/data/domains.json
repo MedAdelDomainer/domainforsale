@@ -183,8 +183,8 @@
     "name": "Dezty.com",
     "status": "available",
     "featured": true,
-    "priceMode": "offer",
-    "price": null,
+    "priceMode": "bin",
+    "price": 849,
     "tags": [
       "brandable"
     ],
@@ -200,14 +200,18 @@
       "Fashion or accessories label",
       "Consumer product line"
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "links": {
+      "atom": true,
+      "afternic": false
+    }
   },
   {
     "name": "InstaGuac.com",
     "status": "available",
     "featured": false,
-    "priceMode": "offer",
-    "price": null,
+    "priceMode": "bin",
+    "price": 749,
     "tags": [
       "brandable",
       "food-beverage"
@@ -224,7 +228,11 @@
       "Fast-casual Mexican restaurant",
       "Recipe or food video channel"
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "links": {
+      "atom": true,
+      "afternic": false
+    }
   },
   {
     "name": "VireFlow.com",
@@ -278,8 +286,8 @@
     "name": "AiWebNews.com",
     "status": "available",
     "featured": false,
-    "priceMode": "offer",
-    "price": null,
+    "priceMode": "bin",
+    "price": 2490,
     "tags": [
       "tech-ai",
       "media-news"
@@ -296,7 +304,11 @@
       "AI tools directory",
       "Tech media brand"
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "links": {
+      "atom": true,
+      "afternic": false
+    }
   },
   {
     "name": "CoveAndCoast.com",
@@ -327,8 +339,8 @@
     "name": "ElixirNoir.com",
     "status": "available",
     "featured": true,
-    "priceMode": "offer",
-    "price": null,
+    "priceMode": "bin",
+    "price": 5900,
     "tags": [
       "brandable",
       "lifestyle-luxury"
@@ -345,7 +357,11 @@
       "Specialty coffee brand",
       "Premium tea or tonic"
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "links": {
+      "atom": true,
+      "afternic": false
+    }
   },
   {
     "name": "PromptRunway.com",
@@ -423,8 +439,8 @@
     "name": "Adielys.com",
     "status": "available",
     "featured": false,
-    "priceMode": "offer",
-    "price": null,
+    "priceMode": "bin",
+    "price": 849,
     "tags": [
       "brandable",
       "lifestyle-luxury"
@@ -441,7 +457,11 @@
       "Spa and wellness",
       "Women-focused app or community"
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "links": {
+      "atom": true,
+      "afternic": false
+    }
   },
   {
     "name": "MyStat.org",
@@ -471,8 +491,8 @@
     "name": "ClosingCosts.org",
     "status": "available",
     "featured": true,
-    "priceMode": "offer",
-    "price": null,
+    "priceMode": "bin",
+    "price": 2790,
     "tags": [
       "finance-real-estate",
       "org",
@@ -496,8 +516,8 @@
     "name": "Saudi-Arabia.co",
     "status": "available",
     "featured": true,
-    "priceMode": "offer",
-    "price": null,
+    "priceMode": "bin",
+    "price": 9900,
     "tags": [
       "gulf-arabic",
       "country-code",
@@ -522,8 +542,8 @@
     "name": "Antivirus.tw",
     "status": "available",
     "featured": true,
-    "priceMode": "offer",
-    "price": null,
+    "priceMode": "bin",
+    "price": 19900,
     "tags": [
       "tech-ai",
       "country-code",
@@ -547,8 +567,8 @@
     "name": "Flights.tw",
     "status": "available",
     "featured": true,
-    "priceMode": "offer",
-    "price": null,
+    "priceMode": "bin",
+    "price": 65000,
     "tags": [
       "travel",
       "country-code",
@@ -572,8 +592,8 @@
     "name": "Nuts.ae",
     "status": "available",
     "featured": true,
-    "priceMode": "offer",
-    "price": null,
+    "priceMode": "bin",
+    "price": 99000,
     "tags": [
       "nuts-agri",
       "gulf-arabic",
@@ -592,7 +612,11 @@
       "Roastery and gift boxes",
       "B2B nut trade platform"
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "links": {
+      "atom": true,
+      "afternic": false
+    }
   },
   {
     "name": "MenaNuts.com",
@@ -622,8 +646,8 @@
     "name": "GoldenAlmonds.com",
     "status": "available",
     "featured": true,
-    "priceMode": "offer",
-    "price": null,
+    "priceMode": "bin",
+    "price": 4900,
     "tags": [
       "nuts-agri",
       "food-beverage"
@@ -640,14 +664,18 @@
       "Gourmet and gift retail",
       "Almond milk or butter brand"
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "links": {
+      "atom": true,
+      "afternic": false
+    }
   },
   {
     "name": "Pistachio.org",
     "status": "available",
     "featured": true,
-    "priceMode": "offer",
-    "price": null,
+    "priceMode": "bin",
+    "price": 19900,
     "tags": [
       "nuts-agri",
       "org",
@@ -665,14 +693,18 @@
       "Nutrition and recipe portal",
       "Trade platform"
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "links": {
+      "atom": true,
+      "afternic": false
+    }
   },
   {
     "name": "DesertRaisins.com",
     "status": "available",
     "featured": false,
-    "priceMode": "offer",
-    "price": null,
+    "priceMode": "bin",
+    "price": 490,
     "tags": [
       "nuts-agri",
       "food-beverage",
